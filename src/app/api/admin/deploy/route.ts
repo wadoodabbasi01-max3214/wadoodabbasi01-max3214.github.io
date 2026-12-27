@@ -80,7 +80,7 @@ async function deploy(): Promise<{ ok: boolean; error?: string; commit?: string;
   };
   const push = await run(
     "git",
-    ["push", `https://github.com/${LIVE_REPO}.git`, `HEAD:refs/heads/${LIVE_BRANCH}`],
+    ["push", "--force", `https://github.com/${LIVE_REPO}.git`, `HEAD:refs/heads/${LIVE_BRANCH}`],
     outDir,
     pushEnv,
   );
