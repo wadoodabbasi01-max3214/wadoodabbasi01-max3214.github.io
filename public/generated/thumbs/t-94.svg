@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="max-width:100%;height:auto;display:block" role="img" aria-label="Keep what matters">
+  <defs>
+    <linearGradient id="g93" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071d2b"/>
+      <stop offset="0.62" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#071d2b"/>
+    </linearGradient>
+    <radialGradient id="r93" cx="0.2" cy="0.05" r="0.9">
+      <stop offset="0" stop-color="#99f6e4" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#fb7185" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+    <pattern id="d93" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#99f6e4" opacity="0.18"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g93)"/>
+  <rect width="1280" height="720" fill="url(#d93)"/>
+  
+      <polygon points="0,720 520,0 900,0 380,720" fill="#0f766e" opacity="0.4"/>
+      <g transform="translate(1010 330)"><path d="M0 -190 L44 -44 L190 0 L44 44 L0 190 L-44 44 L-190 0 L-44 -44 Z" fill="#fb7185"/><circle r="56" fill="#99f6e4"/></g>
+  <rect width="1280" height="720" fill="url(#r93)"/>
+  <rect x="72" y="58" width="282" height="54" rx="27" fill="rgba(8,10,20,0.62)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <text x="213" y="94" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="4" fill="#ffffff">LIFESTYLE</text>
+  <rect x="72" y="534" width="130" height="14" rx="7" fill="#fb7185"/>
+  <text x="82" y="314" font-family="'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="206" letter-spacing="-4" fill="#ffffff" stroke="rgba(0,0,0,0.35)" stroke-width="10" paint-order="stroke" stroke-linejoin="round">KEEP WHAT</text>
+      <text x="82" y="508" font-family="'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="206" letter-spacing="-4" fill="#fb7185" stroke="rgba(0,0,0,0.35)" stroke-width="10" paint-order="stroke" stroke-linejoin="round">MATTERS</text>
+</svg>

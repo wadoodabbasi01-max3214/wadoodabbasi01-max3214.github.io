@@ -1,0 +1,323 @@
+.why {
+  background: radial-gradient(ellipse 92% 78% at 50% 44%, rgba(5, 6, 10, 0.9), rgba(5, 6, 10, 0.62) 62%, transparent 100%);
+}
+
+.headRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+.headRow > div {
+  margin-bottom: 0;
+}
+
+.title {
+  max-width: 14ch;
+}
+
+.aside {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  color: var(--muted);
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(18px, 2.6vw, 40px);
+  align-items: stretch;
+}
+
+.scoreCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(201, 255, 63, 0.14), transparent 55%),
+    linear-gradient(180deg, #10141f, #0a0d15);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.scoreHalo {
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 255, 63, 0.28), rgba(138, 107, 255, 0.12) 45%, transparent 70%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.scoreSticker {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  text-align: center;
+  transform: rotate(9deg);
+  box-shadow: 0 12px 30px -8px rgba(201, 255, 63, 0.5);
+}
+
+.scoreLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.scoreNum {
+  margin-top: 10px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(5.6rem, 12vw, 9.4rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.scoreNum em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.scoreOut {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--accent);
+  margin-top: 10px;
+}
+
+.scoreNote {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.reasons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+
+.reason {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 0 16px;
+  align-items: start;
+  padding: clamp(16px, 2vw, 22px) 10px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 12px;
+  transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+}
+
+.reason:hover {
+  padding-left: 22px;
+  background: linear-gradient(90deg, rgba(201, 255, 63, 0.08), transparent 70%);
+}
+
+.reasonNo {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.reasonTitle {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.reasonText {
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.marquee {
+  position: relative;
+  margin-top: clamp(40px, 5.4vw, 76px);
+  overflow: hidden;
+  padding-block: 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: whyMarquee 56s linear infinite;
+  will-change: transform;
+}
+
+@keyframes whyMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: clamp(260px, 29vw, 360px);
+  flex-shrink: 0;
+  margin: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(21, 25, 37, 0.85), rgba(10, 13, 21, 0.85));
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quote:hover {
+  border-color: rgba(201, 255, 63, 0.45);
+  transform: translateY(-4px);
+}
+
+.quoteTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.quote .stars {
+  margin-top: 0;
+}
+
+.quoteMark {
+  font-family: var(--display);
+  font-size: 2.8rem;
+  line-height: 0.6;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.quoteText {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.16rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.quoteWho {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.quoteAvatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #7fd12b);
+  color: var(--accent-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.quoteName {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.quoteRole {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.regA {
+  top: 40px;
+  right: clamp(20px, 4.5vw, 64px);
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .whyGrid {
+    grid-template-columns: 1fr;
+  }
+  .aside {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+  }
+  .reason,
+  .quote {
+    transition: none;
+  }
+  .reason:hover,
+  .quote:hover {
+    padding-left: 10px;
+    transform: none;
+  }
+}

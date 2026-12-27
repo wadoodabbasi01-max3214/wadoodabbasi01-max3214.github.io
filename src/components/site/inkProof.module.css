@@ -1,0 +1,247 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(2, 3, 8, 0.95);
+  overflow-y: auto;
+}
+
+.dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  width: min(100%, 940px);
+  max-height: calc(100svh - 32px);
+  overflow: hidden auto;
+  border: 1px solid rgba(190, 225, 255, 0.24);
+  border-radius: 26px;
+  background: linear-gradient(180deg, #0e1322, #070a14);
+  box-shadow: var(--shadow-2), 0 0 110px -34px rgba(124, 236, 255, 0.4);
+}
+
+.dialogMedia {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #04060c;
+  overflow: hidden;
+}
+
+.frameEmbed,
+.dialogThumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.dialogPlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(8, 12, 22, 0.92);
+  color: #f4f8ff;
+  box-shadow: 0 0 34px rgba(124, 236, 255, 0.55);
+  pointer-events: none;
+}
+
+.close,
+.navBtn {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(5, 8, 15, 0.92);
+  color: #f4f8ff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.close:hover,
+.navBtn:hover {
+  border-color: var(--accent);
+  background: rgba(124, 236, 255, 0.16);
+}
+
+.close:active,
+.navBtn:active {
+  transform: scale(0.94);
+}
+
+.close {
+  top: 12px;
+  right: 12px;
+}
+
+.navBtn {
+  bottom: 12px;
+}
+
+.navPrev {
+  left: 12px;
+}
+
+.navNext {
+  right: 12px;
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(18px, 3vw, 28px);
+  min-width: 0;
+}
+
+.dialogHead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialogChannel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: linear-gradient(180deg, #dcfcff, #8ceeff);
+  color: #03141c;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.dialogTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.02;
+  color: var(--heading);
+  text-wrap: balance;
+}
+
+.dialogSub {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.statBox {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 8px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.statBox svg {
+  color: var(--muted);
+}
+
+.statVal {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.statKey {
+  grid-column: 1 / -1;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.statHot {
+  border-color: rgba(124, 236, 255, 0.4);
+  background: rgba(124, 236, 255, 0.08);
+}
+
+.statHot svg,
+.statHot .statVal {
+  color: var(--accent-text);
+}
+
+.dialogActions {
+  display: flex;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.dialogActions > * {
+  flex: 1;
+}
+
+@media (min-width: 840px) {
+  .dialog {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .dialogMedia {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 360px;
+  }
+
+  .dialogBody {
+    max-height: calc(100svh - 34px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .backdrop {
+    padding: 10px;
+  }
+
+  .dialog {
+    border-radius: 20px;
+    max-height: calc(100svh - 20px);
+  }
+}
+
+@media (max-width: 640px) {
+  .dialog {
+    touch-action: pan-y;
+  }
+}

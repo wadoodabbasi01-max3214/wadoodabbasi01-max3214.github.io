@@ -1,0 +1,5 @@
+# Thumbnail drop folder
+# Put every thumbnail image (.jpg .jpeg .png .webp .avif) in this folder.
+# Then open Studio -> Thumbnails -> "Import from thumbnails folder".
+# The file name becomes the card title: tokyo-night.jpg -> "Tokyo Night".
+# Files starting with _ or . are ignored.

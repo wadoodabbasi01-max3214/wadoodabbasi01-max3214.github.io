@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="max-width:100%;height:auto;display:block" role="img" aria-label="Start soft">
+  <defs>
+    <linearGradient id="g84" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04283f"/>
+      <stop offset="0.62" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#04283f"/>
+    </linearGradient>
+    <radialGradient id="r84" cx="0.2" cy="0.05" r="0.9">
+      <stop offset="0" stop-color="#bae6fd" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#f472b6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+    <pattern id="d84" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#bae6fd" opacity="0.18"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g84)"/>
+  <rect width="1280" height="720" fill="url(#d84)"/>
+  
+      <circle cx="1010" cy="560" r="300" fill="none" stroke="#f472b6" stroke-width="46" opacity="0.9"/>
+      <circle cx="1010" cy="560" r="180" fill="#f472b6" opacity="0.22"/>
+      <circle cx="1010" cy="560" r="70" fill="#bae6fd" opacity="0.85"/>
+      <path d="M 620 0 L 860 0 L 520 720 L 280 720 Z" fill="#0ea5e9" opacity="0.35"/>
+  <rect width="1280" height="720" fill="url(#r84)"/>
+  <rect x="72" y="58" width="282" height="54" rx="27" fill="rgba(8,10,20,0.62)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <text x="213" y="94" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="4" fill="#ffffff">LIFESTYLE</text>
+  <rect x="72" y="436" width="130" height="14" rx="7" fill="#f472b6"/>
+  <text x="82" y="410" font-family="'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="200" letter-spacing="-4" fill="#ffffff" stroke="rgba(0,0,0,0.35)" stroke-width="10" paint-order="stroke" stroke-linejoin="round">START SOFT</text>
+</svg>

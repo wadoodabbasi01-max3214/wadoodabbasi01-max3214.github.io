@@ -1,0 +1,624 @@
+.cover {
+  --total: 1.58s;
+  --lens: clamp(140px, 24vmin, 196px);
+  --orbit-r: clamp(124px, min(26vw, 29vh), 236px);
+  --card: clamp(64px, 8.6vw, 104px);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: #04050a;
+  color: #f7faff;
+  font-family: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  transition: opacity 0.2s ease 0.16s;
+}
+
+/* Hold the opening at frame zero until hydration starts it, so it never flashes mid-way. */
+.cover[data-ready="false"] *,
+.cover[data-ready="false"] *::before,
+.cover[data-ready="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+.cover[data-leaving="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.washA,
+.washB,
+.washC {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.55;
+  animation: washFloat 9s ease-in-out infinite alternate;
+}
+
+.washA {
+  width: 54vw;
+  height: 54vw;
+  left: -12vw;
+  top: -10vh;
+  background: radial-gradient(circle, rgba(124, 236, 255, 0.5), transparent 65%);
+}
+
+.washB {
+  width: 48vw;
+  height: 48vw;
+  right: -10vw;
+  top: 20vh;
+  background: radial-gradient(circle, rgba(156, 140, 255, 0.55), transparent 65%);
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
+}
+
+.washC {
+  width: 46vw;
+  height: 46vw;
+  left: 28vw;
+  bottom: -18vh;
+  background: radial-gradient(circle, rgba(255, 123, 226, 0.42), transparent 65%);
+  animation-duration: 13s;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 95% at 50% 50%, transparent 40%, rgba(1, 2, 6, 0.85) 100%);
+}
+
+.rig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 2;
+}
+
+/* ---------- orbiting film reel ---------- */
+.orbit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--orbit-r) * 2);
+  height: calc(var(--orbit-r) * 2);
+  margin-left: calc(var(--orbit-r) * -1);
+  margin-top: calc(var(--orbit-r) * -1);
+  animation: spin 14s linear infinite;
+  transition: opacity 0.18s ease;
+}
+
+.orbitItem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card);
+  aspect-ratio: 16 / 9;
+  margin: calc(var(--card) * -0.281) 0 0 calc(var(--card) * -0.5);
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(210, 235, 255, 0.42);
+  background: #0c1020;
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(124, 236, 255, 0.16),
+    0 0 26px -8px rgba(156, 140, 255, 0.55);
+  transform: rotate(var(--a)) translateX(var(--orbit-r));
+  opacity: 0;
+  animation: itemIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 0.035s + 0.06s);
+}
+
+.orbitItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.orbitItem:nth-child(2n) {
+  filter: brightness(0.86) saturate(1.1);
+}
+
+/* ---------- rings and ticks ---------- */
+.ringOuter,
+.ringMid,
+.ticks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.ringOuter {
+  width: calc(var(--lens) + 52px);
+  height: calc(var(--lens) + 52px);
+  margin: calc((var(--lens) + 52px) * -0.5) 0 0 calc((var(--lens) + 52px) * -0.5);
+  border: 1px solid rgba(190, 232, 255, 0.24);
+  box-shadow: 0 0 42px -12px rgba(124, 236, 255, 0.42), inset 0 0 24px -10px rgba(156, 140, 255, 0.45);
+  animation: ringPulse 2.6s ease-in-out infinite;
+}
+
+.ringMid {
+  width: calc(var(--lens) + 22px);
+  height: calc(var(--lens) + 22px);
+  margin: calc((var(--lens) + 22px) * -0.5) 0 0 calc((var(--lens) + 22px) * -0.5);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 12%,
+    rgba(124, 236, 255, 0.85) 24%,
+    transparent 36% 58%,
+    rgba(156, 140, 255, 0.85) 70%,
+    rgba(255, 123, 226, 0.85) 80%,
+    transparent 90% 100%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  animation: spin 5.5s linear infinite;
+}
+
+.ticks {
+  width: calc(var(--lens) + 38px);
+  height: calc(var(--lens) + 38px);
+  margin: calc((var(--lens) + 38px) * -0.5) 0 0 calc((var(--lens) + 38px) * -0.5);
+  background: repeating-conic-gradient(rgba(220, 240, 255, 0.55) 0 0.6deg, transparent 0.6deg 6deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  opacity: 0.6;
+  animation: spin 30s linear infinite reverse;
+}
+
+/* ---------- the lens ---------- */
+.lens {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--lens);
+  height: var(--lens);
+  margin-left: calc(var(--lens) * -0.5);
+  margin-top: calc(var(--lens) * -0.5);
+  transform-origin: 50% 50%;
+  z-index: 4;
+  animation: lensIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.barrel {
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #1c2539, #070a12 26%, #27334f 50%, #070a12 76%, #1c2539);
+  box-shadow: inset 0 0 0 1.5px rgba(210, 235, 255, 0.3), inset 0 0 0 6px rgba(0, 0, 0, 0.55),
+    inset 0 2px 12px rgba(255, 255, 255, 0.14), 0 10px 24px rgba(0, 0, 0, 0.7);
+  z-index: 0;
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0a0e1a;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55), inset 0 -18px 36px rgba(0, 0, 0, 0.65),
+    inset 0 12px 26px rgba(124, 236, 255, 0.2);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 44%;
+  animation: photoZoom var(--total) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.initial {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: calc(var(--lens) * 0.52);
+  color: #f7faff;
+}
+
+.glassShine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.08) 17%, transparent 34%),
+    linear-gradient(132deg, rgba(124, 236, 255, 0.24), transparent 34%, transparent 64%, rgba(255, 123, 226, 0.24));
+  pointer-events: none;
+  z-index: 3;
+}
+
+.glassEdge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(124, 236, 255, 0.7), inset 0 0 0 4.5px rgba(255, 123, 226, 0.38),
+    inset 0 0 20px rgba(156, 140, 255, 0.38);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.blades {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blades i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0a0e18 0%, #1a2438 55%, #05070d 100%);
+  box-shadow: inset 0 0 0 1px rgba(160, 205, 255, 0.2);
+  clip-path: polygon(50% 50%, 100% 2%, 100% 56%);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: bladeOpen var(--total) cubic-bezier(0.5, 0, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 0.02s);
+}
+
+.ringSpin {
+  position: absolute;
+  inset: -17px;
+  z-index: 6;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 58%,
+    rgba(124, 236, 255, 0.9) 76%,
+    rgba(156, 140, 255, 0.9) 87%,
+    rgba(255, 123, 226, 0.9) 96%,
+    transparent 100%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  animation: spin 4.4s linear infinite;
+  transition: opacity 0.18s ease;
+}
+
+.flare {
+  position: absolute;
+  left: 16%;
+  top: 40%;
+  width: 68%;
+  height: 2px;
+  z-index: 7;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  transform: rotate(-34deg);
+  opacity: 0;
+  animation: flareSweep 0.7s ease 0.25s both;
+  transition: opacity 0.18s ease;
+}
+
+/* ---------- site name ---------- */
+.nameBlock {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--orbit-r) + var(--card) * 0.5 + clamp(16px, 3vh, 30px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  z-index: 5;
+  transition: opacity 0.18s ease;
+}
+
+.name {
+  display: inline-flex;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(2.1rem, 4.6vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #f7faff;
+  text-shadow: 0 0 36px rgba(124, 236, 255, 0.32);
+}
+
+.nameMask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0.02em 0.16em;
+  margin: -0.06em -0.02em -0.16em;
+  perspective: 600px;
+}
+
+.nameChar {
+  display: inline-block;
+  animation: charUp 0.56s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.5s + var(--i) * 0.028s);
+}
+
+.rule {
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7cecff, #9c8cff 42%, #ff7be2 78%, transparent);
+  box-shadow: 0 0 12px rgba(124, 236, 255, 0.75);
+  transform-origin: left center;
+  animation: ruleDraw 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+
+.skip {
+  position: absolute;
+  right: clamp(16px, 3vw, 34px);
+  bottom: clamp(16px, 3vw, 30px);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 0 12px 0 18px;
+  border: 1px solid rgba(190, 228, 255, 0.36);
+  border-radius: 999px;
+  background: rgba(8, 11, 20, 0.86);
+  color: #eaf3ff;
+  font-family: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, opacity 0.18s ease;
+}
+
+.skip:hover {
+  border-color: #7cecff;
+  background: rgba(124, 236, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.skip:focus-visible {
+  outline: 2px solid #7cecff;
+  outline-offset: 3px;
+}
+
+.skip:active {
+  transform: scale(0.97);
+}
+
+/* ---------- exit: the lens flies into the header badge ---------- */
+.cover[data-leaving="true"] .stage,
+.cover[data-leaving="true"] .orbit,
+.cover[data-leaving="true"] .ringOuter,
+.cover[data-leaving="true"] .ringMid,
+.cover[data-leaving="true"] .ticks,
+.cover[data-leaving="true"] .blades,
+.cover[data-leaving="true"] .ringSpin,
+.cover[data-leaving="true"] .flare,
+.cover[data-leaving="true"] .nameBlock,
+.cover[data-leaving="true"] .skip {
+  opacity: 0 !important;
+}
+
+.cover[data-leaving="true"] .lens {
+  animation: none;
+  filter: none;
+  transform: translate(var(--dx), var(--dy)) scale(var(--s));
+  transition: transform 0.36s cubic-bezier(0.55, 0, 0.35, 1);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes washFloat {
+  from {
+    transform: translate3d(-4%, -3%, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(5%, 4%, 0) scale(1.1);
+  }
+}
+
+@keyframes lensIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes itemIn {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes bladeOpen {
+  0% {
+    opacity: 1;
+    transform: rotate(calc(var(--i) * 45deg)) scale(1);
+  }
+  14% {
+    opacity: 1;
+    transform: rotate(calc(var(--i) * 45deg + 8deg)) scale(1);
+  }
+  42% {
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 45deg + 68deg)) scale(0.48);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--i) * 45deg + 68deg)) scale(0.48);
+  }
+}
+
+@keyframes photoZoom {
+  0% {
+    transform: scale(1.22);
+  }
+  55% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes flareSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-70%) rotate(-34deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(70%) rotate(-34deg);
+  }
+}
+
+@keyframes charUp {
+  0% {
+    opacity: 0;
+    transform: translateY(112%) rotateX(-52deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+@keyframes ruleDraw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.shutterFlash {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, rgba(236, 252, 255, 0.6), rgba(124, 236, 255, 0.16) 38%, transparent 72%);
+  opacity: 0;
+  animation: shutterFlash 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rig {
+  animation: rigDrift 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: 50% 50%;
+}
+
+@keyframes rigDrift {
+  0% {
+    opacity: 0;
+    transform: scale(1.16) translate3d(0, 24px, 0);
+  }
+  14% {
+    opacity: 1;
+  }
+  42% {
+    transform: scale(1.035) translate3d(0, 5px, 0);
+  }
+  100% {
+    transform: scale(1.075) translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes shutterFlash {
+  0% {
+    opacity: 0.42;
+  }
+  7% {
+    opacity: 0;
+  }
+  84% {
+    opacity: 0;
+  }
+  90% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .washA,
+  .washB,
+  .washC,
+  .orbit,
+  .ringMid,
+  .ticks,
+  .ringSpin,
+  .ringOuter,
+  .photo,
+  .lens,
+  .flare,
+  .shutterFlash,
+  .rig {
+    animation: none;
+  }
+
+  .shutterFlash {
+    opacity: 0;
+  }
+
+  .blades i {
+    animation: none;
+    opacity: 0;
+  }
+
+  .orbitItem,
+  .nameChar,
+  .rule {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .washA,
+  .washB,
+  .washC {
+    animation: none;
+  }
+
+  .grain {
+    background: radial-gradient(130% 100% at 50% 50%, transparent 46%, rgba(1, 2, 6, 0.8) 100%);
+  }
+}

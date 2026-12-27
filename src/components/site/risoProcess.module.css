@@ -1,0 +1,617 @@
+.outer {
+  position: relative;
+  overflow: clip;
+}
+
+.outer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 55% at 72% 46%, rgba(138, 107, 255, 0.22), transparent 70%),
+    radial-gradient(40% 45% at 10% 80%, rgba(201, 255, 63, 0.1), transparent 70%);
+}
+
+.wide {
+  height: 520vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.grid {
+  --r: clamp(220px, 21vw, 300px);
+  --cw: clamp(240px, 24vw, 320px);
+  --ch: clamp(320px, 56vh, 420px);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(280px, 400px) 1fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  height: 100%;
+  padding: 0 clamp(20px, 4.5vw, 64px);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  z-index: 3;
+}
+
+.introTitle {
+  max-width: 11ch;
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+}
+
+/* ---------- step menu ---------- */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.railItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.railItem:hover {
+  color: var(--text);
+}
+
+.railItem:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.railNo {
+  font-family: var(--display);
+  font-size: 1.08rem;
+  line-height: 1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+
+.railName {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.railTag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.railOn {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--line-strong);
+}
+
+.railOn .railNo {
+  color: var(--accent);
+}
+
+.railOn .railTag {
+  color: var(--text-2);
+  border-color: rgba(201, 255, 63, 0.42);
+}
+
+/* ---------- 3D wheel ---------- */
+
+.scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(84vh, 720px);
+  perspective: 1800px;
+  perspective-origin: 50% 46%;
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(46vw, 560px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 255, 63, 0.16), rgba(138, 107, 255, 0.14) 42%, transparent 68%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.floor,
+.floorInner {
+  position: absolute;
+  left: 50%;
+  top: 82%;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.floor {
+  width: calc(var(--r) * 2 + var(--cw) * 0.9);
+  height: calc(var(--r) * 2 + var(--cw) * 0.9);
+  margin: calc((var(--r) * 2 + var(--cw) * 0.9) / -2) 0 0 calc((var(--r) * 2 + var(--cw) * 0.9) / -2);
+  transform: rotateX(78deg);
+  border: 1px solid rgba(201, 255, 63, 0.3);
+  box-shadow:
+    0 0 80px rgba(201, 255, 63, 0.12),
+    inset 0 0 70px rgba(138, 107, 255, 0.16);
+}
+
+.floorInner {
+  width: calc(var(--r) * 1.3);
+  height: calc(var(--r) * 1.3);
+  margin: calc(var(--r) * 1.3 / -2) 0 0 calc(var(--r) * 1.3 / -2);
+  transform: rotateX(78deg);
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.wheel {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card {
+  position: absolute;
+  left: calc(var(--cw) / -2);
+  top: calc(var(--ch) / -2);
+  width: var(--cw);
+  height: var(--ch);
+  transform-style: preserve-3d;
+}
+
+.cardFar {
+  visibility: hidden;
+}
+
+.cardInner {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cardInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(18px, 1.8vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: linear-gradient(165deg, rgba(28, 33, 52, 0.94), rgba(8, 10, 18, 0.97));
+  box-shadow:
+    0 44px 100px -44px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  overflow: hidden;
+  opacity: 0.62;
+  transform: scale(0.8);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.cardInner::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 255, 63, 0.75), transparent);
+  opacity: 0.5;
+}
+
+.cardInner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(58% 36% at 14% 4%, rgba(255, 255, 255, 0.2), transparent 70%),
+    radial-gradient(44% 30% at 92% 100%, rgba(201, 255, 63, 0.14), transparent 72%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.cardOn .cardInner {
+  opacity: 1;
+  transform: scale(1);
+  border-color: rgba(201, 255, 63, 0.45);
+  box-shadow:
+    0 54px 120px -42px rgba(0, 0, 0, 0.96),
+    0 0 70px -18px rgba(201, 255, 63, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.iconBadge {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--accent);
+  color: #0a0f04;
+  box-shadow: 0 12px 32px -8px rgba(201, 255, 63, 0.55);
+  transform: rotate(-5deg) scale(0.92);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardOn .iconBadge {
+  transform: rotate(0deg) scale(1);
+}
+
+.stepMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.stepTitle,
+.stepText {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.cardOn .stepMeta,
+.cardOn .stepTitle,
+.cardOn .stepText {
+  opacity: 1;
+  transition: opacity 0.35s ease 0.12s;
+}
+
+.stepNo {
+  font-family: var(--display);
+  font-size: 2.2rem;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.45);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s ease;
+}
+
+.cardOn .stepNo {
+  color: var(--accent);
+}
+
+.stepTag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stepTitle {
+  margin: 18px 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 2.7vw, 2.7rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.stepText {
+  margin: 10px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.frame {
+  position: relative;
+  margin-top: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  background: #0b0e17;
+}
+
+.frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.counter {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  translate: -50% 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.counter b {
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* ---------- reduced motion ---------- */
+
+.static {
+  padding: clamp(96px, 11vw, 150px) 0;
+}
+
+.staticGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.staticGrid .card {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: 380px;
+  transform: none;
+}
+
+.staticGrid .cardInner {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- tablet & phone ---------- */
+
+@media (max-width: 860px) {
+  .wide {
+    height: 460vh;
+  }
+
+  .grid {
+    --r: clamp(215px, 60vw, 270px);
+    --cw: min(62vw, 270px);
+    --ch: min(46vh, 310px);
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    align-items: start;
+    gap: 6px;
+    padding: 76px 18px 16px;
+  }
+
+  .head {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .introTitle {
+    max-width: 13ch;
+    font-size: clamp(2rem, 9vw, 2.7rem);
+  }
+
+  .rail {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .railItem {
+    min-height: 44px;
+    padding: 0 13px;
+    gap: 6px;
+  }
+
+  .railName,
+  .railTag {
+    display: none;
+  }
+
+  .railNo {
+    font-size: 1.05rem;
+  }
+
+  .scene {
+    height: 100%;
+    min-height: 0;
+    perspective: 1100px;
+    perspective-origin: 50% 44%;
+  }
+
+  .halo {
+    width: 90vw;
+    top: 44%;
+  }
+
+  .cardInner {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .iconBadge {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+
+  .stepNo {
+    font-size: 1.8rem;
+  }
+
+  .stepTitle {
+    margin-top: 12px;
+    font-size: clamp(1.8rem, 8vw, 2.3rem);
+  }
+
+  .stepText {
+    font-size: 0.92rem;
+  }
+
+  .counter {
+    bottom: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel {
+    will-change: auto;
+  }
+
+  .cardInner {
+    transition: none;
+  }
+}
+
+.briefBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.briefList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.cardOn .briefList {
+  opacity: 1;
+  transition: opacity 0.35s ease 0.12s;
+}
+
+.briefList li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 0.9rem;
+  line-height: 1.32;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.briefList li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ---------- Liquid Glass process wheel ---------- */
+
+.cardInner {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 36%, rgba(79, 140, 255, 0.1) 72%, rgba(138, 123, 255, 0.12) 100%);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    0 44px 100px -44px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46);
+}
+
+.cardInner::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), rgba(95, 227, 255, 0.7), transparent);
+}
+
+.cardInner::after {
+  background:
+    radial-gradient(58% 36% at 14% 4%, rgba(255, 255, 255, 0.26), transparent 70%),
+    radial-gradient(44% 30% at 92% 100%, rgba(95, 227, 255, 0.2), transparent 72%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.cardOn .cardInner {
+  border-color: rgba(95, 227, 255, 0.6);
+  box-shadow:
+    0 54px 120px -42px rgba(0, 0, 0, 0.96),
+    0 0 80px -18px rgba(95, 227, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.iconBadge {
+  background: linear-gradient(180deg, #e9ff96 0%, #c9ff3f 50%, #a3e61f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 6px rgba(74, 122, 0, 0.35),
+    0 12px 32px -8px rgba(201, 255, 63, 0.55);
+}
+
+.stepTitle {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.stepNo {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}

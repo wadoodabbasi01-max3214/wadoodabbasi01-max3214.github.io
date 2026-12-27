@@ -1,0 +1,387 @@
+/* Client wall: spring-physics cards hanging from a rail */
+
+.hintPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 40px;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-3);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hintPill svg {
+  color: var(--accent);
+}
+
+.wall {
+  position: relative;
+  height: 620px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  touch-action: pan-y;
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(165deg, #eef1f8 0%, #e7ebf5 55%, #e2e7f2 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 30px 70px -34px rgba(15, 23, 42, 0.34),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+.rail {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 15px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(15, 23, 42, 0.22) 10%, rgba(15, 23, 42, 0.22) 90%, transparent 100%);
+  pointer-events: none;
+}
+
+.spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 46% at 50% 0%, rgba(0, 113, 227, 0.1), transparent 70%),
+    radial-gradient(36% 40% at 100% 100%, rgba(98, 87, 245, 0.1), transparent 70%);
+}
+
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 0;
+  opacity: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  will-change: transform;
+  transition: opacity 560ms ease;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ready .card {
+  opacity: 1;
+}
+
+.card:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+.lifted {
+  cursor: grabbing;
+}
+
+.clip {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  z-index: 4;
+  width: 14px;
+  height: 30px;
+  margin-left: -7px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #ffffff 0%, #e9ecf3 100%);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 6px 12px -6px rgba(15, 23, 42, 0.45);
+  pointer-events: none;
+}
+
+.clip i {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 8px;
+  bottom: 8px;
+  border-radius: 2px;
+  background: rgba(15, 23, 42, 0.16);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink-2);
+  box-shadow:
+    0 2px 0 rgba(15, 23, 42, 0.08),
+    0 16px 30px -16px rgba(15, 23, 42, 0.52);
+  transition: box-shadow 260ms var(--ease-out);
+}
+
+.card:hover .photo {
+  box-shadow:
+    0 2px 0 rgba(15, 23, 42, 0.08),
+    0 24px 40px -18px rgba(15, 23, 42, 0.55),
+    0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.lifted .photo {
+  box-shadow:
+    0 2px 0 rgba(15, 23, 42, 0.08),
+    0 34px 54px -18px rgba(15, 23, 42, 0.55),
+    0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(126deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 26%, rgba(255, 255, 255, 0) 46%);
+  pointer-events: none;
+}
+
+.cat {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.93);
+  color: var(--heading);
+  font-size: 0.625rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.3);
+}
+
+.note {
+  position: relative;
+  z-index: 2;
+  margin: -9px 9px 0;
+  padding: clamp(0.7rem, 1vw, 0.95rem) clamp(0.65rem, 0.9vw, 0.85rem) 0.75rem;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 14px 26px -16px rgba(15, 23, 42, 0.42);
+}
+
+.card:nth-child(odd) .note {
+  transform: rotate(-1.1deg);
+}
+
+.card:nth-child(even) .note {
+  transform: rotate(0.9deg);
+}
+
+.quote {
+  font-size: clamp(0.72rem, 0.4vw + 0.58rem, 0.84rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.who {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.who strong {
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 0.3vw + 0.6rem, 0.78rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--heading);
+}
+
+.who span {
+  font-size: clamp(0.64rem, 0.26vw + 0.56rem, 0.72rem);
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .wall {
+    height: 1040px;
+    border-radius: var(--radius-lg);
+  }
+
+  .clip {
+    width: 12px;
+    height: 24px;
+    margin-left: -6px;
+    top: -12px;
+  }
+
+  .photo {
+    border-radius: 12px;
+  }
+
+  .note {
+    margin: -7px 5px 0;
+    padding: 0.6rem 0.55rem 0.55rem;
+    border-radius: 11px;
+  }
+
+  .who {
+    margin-top: 0.35rem;
+  }
+}
+
+
+/* ---------- dark glow look ---------- */
+
+:global([data-look="noir"]) .wall {
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(0, 132, 255, 0.3) 0%, rgba(0, 132, 255, 0) 64%),
+    radial-gradient(48% 50% at 92% 88%, rgba(123, 107, 255, 0.24) 0%, rgba(123, 107, 255, 0) 70%),
+    linear-gradient(165deg, #0e1426 0%, #090d1a 55%, #060912 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 34px 80px -36px rgba(0, 0, 0, 0.9),
+    0 0 72px -30px color-mix(in srgb, var(--accent-2) 60%, transparent);
+}
+
+:global([data-look="noir"]) .rail {
+  background: linear-gradient(90deg, transparent 0%, rgba(160, 195, 255, 0.32) 10%, rgba(160, 195, 255, 0.32) 90%, transparent 100%);
+}
+
+:global([data-look="noir"]) .spot {
+  background:
+    radial-gradient(42% 46% at 50% 0%, rgba(43, 182, 240, 0.26), transparent 70%),
+    radial-gradient(36% 40% at 100% 100%, rgba(123, 107, 255, 0.26), transparent 70%);
+}
+
+:global([data-look="noir"]) .clip {
+  background: linear-gradient(180deg, #5b6a8c 0%, #2c3652 100%);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.8);
+}
+
+:global([data-look="noir"]) .clip i {
+  background: rgba(2, 4, 10, 0.55);
+}
+
+:global([data-look="noir"]) .photo {
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.4),
+    0 18px 36px -16px rgba(0, 0, 0, 0.85);
+}
+
+:global([data-look="noir"]) .card:hover .photo {
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.4),
+    0 28px 46px -18px rgba(0, 0, 0, 0.9),
+    0 0 0 1px color-mix(in srgb, var(--accent-2) 50%, transparent),
+    0 0 34px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+:global([data-look="noir"]) .lifted .photo {
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.4),
+    0 38px 60px -18px rgba(0, 0, 0, 0.92),
+    0 0 0 2px color-mix(in srgb, var(--accent-2) 65%, transparent),
+    0 0 44px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+:global([data-look="noir"]) .cat {
+  background: rgba(9, 12, 24, 0.8);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.85);
+}
+
+:global([data-look="noir"]) .note {
+  background: linear-gradient(160deg, #18203a 0%, #0e1324 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 16px 30px -16px rgba(0, 0, 0, 0.9),
+    0 0 28px -14px color-mix(in srgb, var(--accent-2) 50%, transparent);
+}
+
+:global([data-look="noir"]) .quote {
+  color: #e2e7f5;
+}
+
+/* ---------- Gallery Light look ---------- */
+
+:global([data-look="daylight"]) .hintPill {
+  height: 38px;
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--hairline);
+  color: var(--text);
+}
+
+:global([data-look="daylight"]) .wall {
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(165deg, #f4f6fa 0%, #eaeef5 55%, #e5eaf3 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 30px 70px -34px rgba(10, 10, 14, 0.32);
+}
+
+:global([data-look="daylight"]) .spot {
+  background: radial-gradient(42% 46% at 50% 0%, rgba(0, 113, 227, 0.12), transparent 70%);
+}
+
+:global([data-look="daylight"]) .rail {
+  background: linear-gradient(90deg, transparent 0%, rgba(10, 10, 14, 0.2) 10%, rgba(10, 10, 14, 0.2) 90%, transparent 100%);
+}
+
+:global([data-look="daylight"]) .clip {
+  background: linear-gradient(180deg, #ffffff 0%, #e8ebf1 100%);
+  border-color: rgba(10, 10, 14, 0.12);
+}
+
+:global([data-look="daylight"]) .photo {
+  border-radius: 14px;
+  box-shadow:
+    0 2px 0 rgba(10, 10, 14, 0.08),
+    0 16px 30px -16px rgba(10, 10, 14, 0.45);
+}
+
+:global([data-look="daylight"]) .note {
+  border-radius: 14px;
+  border-color: var(--hairline);
+  box-shadow: 0 14px 26px -16px rgba(10, 10, 14, 0.36);
+}
+
+:global([data-look="daylight"]) .quote {
+  color: var(--text);
+}
+
+@media (max-width: 700px) {
+  :global([data-look="daylight"]) .wall {
+    border-radius: 28px;
+  }
+}

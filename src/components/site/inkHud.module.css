@@ -1,0 +1,93 @@
+/* Camera-viewfinder readout: running timecode and current scene. */
+.hud {
+  position: fixed;
+  left: clamp(14px, 2vw, 24px);
+  bottom: clamp(14px, 2vw, 22px);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 238, 246, 0.16);
+  background: rgba(6, 7, 13, 0.72);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+  transition:
+    opacity 240ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hudHidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 10px, 0);
+}
+
+.rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffb4a4;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 8px rgba(255, 106, 74, 0.8);
+  animation: hudPulse 1.4s ease-in-out infinite;
+}
+
+.time {
+  color: #ffffff;
+}
+
+.sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(236, 238, 246, 0.24);
+}
+
+.scene {
+  color: var(--accent-hi);
+}
+
+.count {
+  color: var(--muted);
+}
+
+@keyframes hudPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 760px) {
+  .hud {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+
+  .hud {
+    transition: none;
+  }
+}

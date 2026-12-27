@@ -1,0 +1,203 @@
+/* Liquid Glass backdrop: deep ink with slow liquid colour and specular sheen. */
+.root {
+  --px: 0;
+  --py: 0;
+  --sy: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #0c1733 0%, #060b1a 52%, #040711 100%);
+}
+
+.orbA,
+.orbB,
+.orbC,
+.orbD {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
+.orbA {
+  width: 64vmax;
+  height: 64vmax;
+  top: -28vmax;
+  right: -18vmax;
+  background: radial-gradient(circle, rgba(79, 140, 255, 0.46) 0%, rgba(79, 140, 255, 0.14) 42%, transparent 70%);
+  translate: calc(var(--px) * 26px) calc(var(--py) * 18px + var(--sy) * -80px);
+  animation: driftA 22s ease-in-out infinite alternate;
+}
+
+.orbB {
+  width: 58vmax;
+  height: 58vmax;
+  bottom: -26vmax;
+  left: -18vmax;
+  background: radial-gradient(circle, rgba(138, 123, 255, 0.4) 0%, rgba(138, 123, 255, 0.12) 44%, transparent 72%);
+  translate: calc(var(--px) * -22px) calc(var(--py) * -14px + var(--sy) * 60px);
+  animation: driftB 28s ease-in-out infinite alternate;
+}
+
+.orbC {
+  width: 44vmax;
+  height: 44vmax;
+  top: 26%;
+  left: 42%;
+  background: radial-gradient(circle, rgba(95, 227, 255, 0.3) 0%, rgba(95, 227, 255, 0.08) 46%, transparent 70%);
+  translate: calc(var(--px) * 16px) calc(var(--py) * 12px + var(--sy) * -140px);
+  animation: driftC 19s ease-in-out infinite alternate;
+}
+
+.orbD {
+  width: 26vmax;
+  height: 26vmax;
+  top: 58%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(201, 255, 63, 0.2) 0%, rgba(201, 255, 63, 0.05) 46%, transparent 70%);
+  translate: calc(var(--px) * -12px) calc(var(--py) * 16px + var(--sy) * 90px);
+  animation: driftB 24s ease-in-out infinite alternate-reverse;
+}
+
+.liquid {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 128vmax;
+  height: 128vmax;
+  margin: -64vmax 0 0 -64vmax;
+  border-radius: 44%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(79, 140, 255, 0) 0deg,
+    rgba(79, 140, 255, 0.2) 70deg,
+    rgba(95, 227, 255, 0.2) 140deg,
+    rgba(138, 123, 255, 0.22) 220deg,
+    rgba(201, 255, 63, 0.08) 290deg,
+    rgba(79, 140, 255, 0) 360deg
+  );
+  filter: blur(64px);
+  opacity: 0.62;
+  mix-blend-mode: screen;
+  translate: calc(var(--px) * -34px) calc(var(--py) * -24px + var(--sy) * -160px);
+  animation: liquidSpin 54s linear infinite;
+}
+
+.sheen {
+  position: absolute;
+  inset: -20% -60%;
+  background: repeating-linear-gradient(
+    112deg,
+    transparent 0 110px,
+    rgba(255, 255, 255, 0.045) 110px 113px,
+    transparent 113px 240px
+  );
+  mask-image: radial-gradient(78% 62% at 50% 32%, #000 0%, transparent 80%);
+  -webkit-mask-image: radial-gradient(78% 62% at 50% 32%, #000 0%, transparent 80%);
+  translate: 0 calc(var(--sy) * -90px);
+  animation: sheenSlide 26s linear infinite;
+}
+
+.grid {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    linear-gradient(rgba(160, 190, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 190, 255, 0.05) 1px, transparent 1px);
+  background-size: 92px 92px;
+  mask-image: radial-gradient(80% 64% at 50% 36%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(80% 64% at 50% 36%, #000 0%, transparent 78%);
+  transform: translate3d(0, calc(var(--sy) * -140px), 0);
+  opacity: 0.45;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(110% 90% at 50% 42%, transparent 50%, rgba(2, 4, 10, 0.82) 100%);
+}
+
+@keyframes driftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6vmax, 4vmax, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(3vmax, -3vmax, 0) scale(0.96);
+  }
+}
+
+@keyframes driftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5vmax, -4vmax, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-3vmax, 3vmax, 0) scale(0.94);
+  }
+}
+
+@keyframes driftC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+  }
+  50% {
+    transform: translate3d(-4vmax, -3vmax, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(4vmax, 2vmax, 0) scale(1);
+  }
+}
+
+@keyframes liquidSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sheenSlide {
+  from {
+    transform: translateX(-8%);
+  }
+  to {
+    transform: translateX(8%);
+  }
+}
+
+@media (max-width: 640px) {
+  .liquid {
+    display: none;
+  }
+
+  .orbA,
+  .orbB,
+  .orbC,
+  .orbD {
+    filter: blur(56px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbA,
+  .orbB,
+  .orbC,
+  .orbD,
+  .liquid,
+  .sheen,
+  .grid {
+    animation: none;
+    transform: none;
+    translate: none;
+  }
+}

@@ -1,0 +1,334 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 12px clamp(12px, 2.4vw, 24px) 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.bar {
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 1220px);
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 10px 0 12px;
+  border: 1px solid rgba(190, 222, 255, 0.16);
+  border-radius: var(--r-pill);
+  background: rgba(7, 9, 17, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 18px 42px -22px rgba(0, 0, 0, 0.92),
+    0 0 40px -26px rgba(124, 236, 255, 0.4);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.solid .bar {
+  background: #06080f;
+  border-color: rgba(190, 222, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 44px -20px rgba(0, 0, 0, 0.95),
+    0 0 44px -24px rgba(124, 236, 255, 0.45);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 4px 10px 4px 4px;
+  border-radius: var(--r-pill);
+  color: var(--heading);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.brand:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  background: #0c1020;
+  box-shadow: 0 0 0 2px rgba(124, 236, 255, 0.24), 0 0 18px rgba(124, 236, 255, 0.48);
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initial {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--heading);
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  margin: 0 auto;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  color: #c6d2e6;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link:hover {
+  color: var(--heading);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.link:active {
+  background: rgba(124, 236, 255, 0.14);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.cta {
+  display: inline-flex;
+}
+
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(190, 222, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--heading);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.menuBtn:hover {
+  border-color: rgba(124, 236, 255, 0.6);
+  background: rgba(124, 236, 255, 0.12);
+}
+
+.menuBtn:active {
+  transform: scale(0.95);
+}
+
+.progress {
+  position: absolute;
+  top: 70px;
+  left: clamp(12px, 2.4vw, 24px);
+  right: clamp(12px, 2.4vw, 24px);
+  height: 2px;
+  max-width: 1184px;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7cecff, #9c8cff 45%, #ff7be2 80%, #ffe08a);
+  box-shadow: 0 0 14px rgba(124, 236, 255, 0.65);
+  transform-origin: 0 50%;
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(2, 3, 8, 0.62);
+  cursor: default;
+}
+
+.sheet {
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1220px);
+  margin: 10px auto 0;
+  padding: 14px 18px 20px;
+  border: 1px solid rgba(190, 222, 255, 0.2);
+  border-radius: 24px;
+  background: rgba(7, 9, 18, 0.98);
+  box-shadow: var(--shadow-2);
+  max-height: calc(100svh - 96px);
+  overflow-y: auto;
+}
+
+.sheet nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sheetLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.25s var(--ease-out), translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheetLink:hover {
+  color: var(--accent-text);
+  padding-left: 10px;
+}
+
+.sheetNo {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-text);
+}
+
+.sheetCta {
+  width: 100%;
+  margin-top: 18px;
+}
+
+@media (hover: none) {
+  .link:hover {
+    color: #c6d2e6;
+    background: transparent;
+  }
+
+  .menuBtn:hover {
+    border-color: rgba(190, 222, 255, 0.24);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .sheetLink:hover {
+    color: var(--heading);
+    padding-left: 4px;
+  }
+}
+
+@media (min-width: 920px) {
+  .nav {
+    display: inline-flex;
+  }
+
+  .cta {
+    display: inline-flex;
+  }
+
+  .menuBtn {
+    display: none;
+  }
+
+  .actions {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 460px) {
+  .brand {
+    padding-right: 4px;
+  }
+
+  .brandName {
+    display: none;
+  }
+
+  .cta {
+    min-height: 40px;
+    padding: 0 0.85rem;
+    font-size: 0.82rem;
+    overflow: visible;
+  }
+
+  .cta::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .brandName {
+    font-size: 1.28rem;
+  }
+
+  .bar {
+    height: 54px;
+    padding: 0 6px 0 8px;
+  }
+
+  .logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .progress {
+    top: 64px;
+  }
+
+  .sheetLink {
+    font-size: 1.45rem;
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand,
+  .link,
+  .menuBtn,
+  .sheetLink,
+  .bar {
+    transition: none;
+  }
+}
+
+@media (hover: none) {
+  .link:hover {
+    color: #c6d2e6;
+    background: transparent;
+  }
+
+  .sheetLink:hover {
+    color: var(--heading);
+    padding-left: 4px;
+  }
+}

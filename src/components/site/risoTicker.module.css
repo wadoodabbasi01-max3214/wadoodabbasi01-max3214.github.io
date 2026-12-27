@@ -1,0 +1,112 @@
+.ticker {
+  position: relative;
+  z-index: 3;
+  padding: clamp(10px, 1.6vw, 20px) 0;
+  overflow: clip;
+}
+
+.band {
+  position: relative;
+  width: 100%;
+  transform: rotate(-1.1deg);
+  background: linear-gradient(180deg, #0d1019, #090b12);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: 0 26px 70px -34px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 32%,
+    rgba(201, 255, 63, 0.16) 47%,
+    rgba(255, 255, 255, 0.08) 52%,
+    transparent 68%
+  );
+  transform: translateX(-100%);
+  animation: tickerSheen 7.5s ease-in-out infinite;
+}
+
+@keyframes tickerSheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.row {
+  list-style: none;
+  margin: 0;
+  padding: clamp(12px, 1.4vw, 18px) clamp(14px, 2.4vw, 34px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px clamp(14px, 2.4vw, 30px);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 18px);
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 1.75vw, 1.7rem);
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--text);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.item:hover {
+  transform: translateY(-2px);
+  color: var(--accent);
+}
+
+.roman {
+  font-style: normal;
+}
+
+.italic {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.item:hover .italic {
+  color: var(--text);
+}
+
+.star {
+  flex-shrink: 0;
+  color: var(--accent);
+  animation: starTurn 14s linear infinite;
+}
+
+.item:nth-child(2n) .star {
+  animation-direction: reverse;
+}
+
+@keyframes starTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheen,
+  .star {
+    animation: none;
+  }
+  .item {
+    transition: none;
+  }
+  .item:hover {
+    transform: none;
+  }
+}

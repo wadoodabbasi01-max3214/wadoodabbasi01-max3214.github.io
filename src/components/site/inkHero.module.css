@@ -1,0 +1,799 @@
+/* Hero: Midnight Reel — night cinema, lime and violet light, kinetic Syne headline,
+   a cycling "now playing" shot and two drag-able 3D film ribbons. Transform + opacity only. */
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding-top: clamp(96px, 12vh, 126px);
+  overflow: clip;
+  isolation: isolate;
+  --nx: 0;
+  --ny: 0;
+  --mx: 50%;
+  --my: 42%;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(198, 255, 61, 0.11), transparent 68%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: saturate(1.1);
+  will-change: transform;
+}
+
+.orbA {
+  right: -16vw;
+  top: -18vw;
+  width: 54vw;
+  height: 54vw;
+  background: radial-gradient(circle, rgba(124, 108, 255, 0.28), transparent 66%);
+  animation: orbDriftA 16s ease-in-out infinite alternate;
+}
+
+.orbB {
+  left: -20vw;
+  top: 26vh;
+  width: 48vw;
+  height: 48vw;
+  background: radial-gradient(circle, rgba(198, 255, 61, 0.14), transparent 66%);
+  animation: orbDriftB 19s ease-in-out infinite alternate;
+}
+
+.beam {
+  position: absolute;
+  left: 38%;
+  top: -30%;
+  width: 24vw;
+  height: 150vh;
+  background: linear-gradient(90deg, transparent, rgba(236, 238, 246, 0.055), transparent);
+  transform: rotate(22deg) translate3d(0, 0, 0);
+  animation: beamSwing 11s ease-in-out infinite alternate;
+}
+
+.lights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.light {
+  position: absolute;
+  left: 0;
+  width: 140%;
+  height: clamp(60px, 12vh, 130px);
+  border-radius: 999px;
+  transform: translate3d(-40%, 0, 0) skewX(-24deg);
+  will-change: transform;
+  filter: blur(2px);
+}
+
+.lightA {
+  top: 22%;
+  background: linear-gradient(90deg, transparent 0%, rgba(198, 255, 61, 0.14) 35%, rgba(236, 238, 246, 0.12) 55%, transparent 100%);
+  animation: lightSweepA 15s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+.lightB {
+  top: 52%;
+  height: clamp(40px, 8vh, 90px);
+  background: linear-gradient(90deg, transparent 0%, rgba(124, 108, 255, 0.22) 45%, transparent 100%);
+  animation: lightSweepB 19s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+.lightC {
+  top: 76%;
+  height: clamp(26px, 5vh, 60px);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 106, 74, 0.12) 50%, transparent 100%);
+  animation: lightSweepC 23s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+.ember {
+  position: absolute;
+  left: var(--x);
+  bottom: -12px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--accent-hi);
+  box-shadow: 0 0 12px 2px rgba(198, 255, 61, 0.55);
+  opacity: 0;
+  animation: emberRise var(--t) linear var(--d) infinite;
+}
+
+.grid {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(16px, 3vh, 36px);
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.copy > :global(p:first-child) {
+  margin-bottom: clamp(14px, 2.2vh, 22px);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.9rem, 7.4vw, 6.9rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: none;
+  color: var(--heading);
+}
+
+.line {
+  display: block;
+}
+
+.lineAccent {
+  position: relative;
+  width: fit-content;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.piece {
+  display: inline-block;
+  vertical-align: bottom;
+  perspective: 700px;
+}
+
+.wordWrap {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0.03em 0.14em;
+  margin: -0.08em -0.03em -0.14em;
+}
+
+.word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+.accentWord {
+  color: var(--accent);
+  background: linear-gradient(98deg, #ecffb4 0%, var(--accent) 46%, #9df03a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.underline {
+  position: absolute;
+  left: 1%;
+  bottom: -0.02em;
+  width: 98%;
+  height: clamp(10px, 1.3vw, 18px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.underline path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px rgba(198, 255, 61, 0.55));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(22px, 3.4vh, 34px);
+  will-change: transform, opacity;
+}
+
+.cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(18px, 2.6vh, 28px);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cueIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-hi);
+  animation: cueBob 1.8s ease-in-out infinite;
+}
+
+/* Reel panel */
+.side {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 1.8vh, 20px);
+  min-width: 0;
+}
+
+.reelPanel {
+  width: 100%;
+  max-width: 472px;
+  padding: 14px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(236, 238, 246, 0.09), rgba(236, 238, 246, 0.02) 46%, rgba(8, 10, 20, 0.4));
+  box-shadow:
+    0 34px 90px -44px rgba(0, 0, 0, 0.95),
+    0 30px 80px -52px rgba(124, 108, 255, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  transform: perspective(1100px) rotateX(calc(var(--ny) * -5deg)) rotateY(calc(var(--nx) * 7deg));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.reelTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 10px;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffb4a4;
+}
+
+.recDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 10px rgba(255, 106, 74, 0.7);
+  animation: recPulse 1.5s ease-out infinite;
+}
+
+.reelCount {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.reelFrame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--r-lg) - 8px);
+  overflow: hidden;
+  cursor: pointer;
+  background: #0d1120;
+  box-shadow: inset 0 0 0 1px rgba(236, 238, 246, 0.14);
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+
+.reelFrame::before,
+.reelFrame::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  border: 0 solid var(--accent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.reelFrame::before {
+  top: 10px;
+  left: 10px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.reelFrame::after {
+  top: 10px;
+  right: 10px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  animation: shotIn 560ms cubic-bezier(0.16, 0.84, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: shotZoom 2600ms linear both;
+  will-change: transform;
+}
+
+.reelScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 46%, rgba(4, 6, 12, 0.82) 100%);
+  pointer-events: none;
+}
+
+.reelBadge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(6, 7, 13, 0.86);
+  border: 1px solid rgba(236, 238, 246, 0.18);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+}
+
+.reelBadge span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reelBadge svg {
+  flex: none;
+  color: var(--accent-hi);
+}
+
+.reelFrame:hover .reelBadge,
+.reelFrame:focus-visible .reelBadge {
+  transform: translate3d(0, -3px, 0);
+  border-color: var(--accent-line);
+}
+
+.reelBar {
+  height: 3px;
+  margin: 12px 2px 0;
+  border-radius: 999px;
+  background: rgba(236, 238, 246, 0.12);
+  overflow: hidden;
+}
+
+.reelBarFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--violet));
+  transform-origin: left center;
+  animation: reelFill linear both;
+}
+
+.sideFoot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 22px);
+  width: 100%;
+  max-width: 472px;
+  flex-wrap: wrap;
+}
+
+.sideFoot .pen {
+  width: clamp(150px, 15vw, 220px);
+}
+
+.sideFoot > :last-child {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+/* Ribbons */
+.ribbonWrap {
+  position: relative;
+  z-index: 2;
+  padding-bottom: clamp(26px, 4vh, 44px);
+}
+
+.ribbonHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ribbonGlow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 18%;
+  bottom: 0;
+  background: radial-gradient(60% 70% at 50% 60%, rgba(198, 255, 61, 0.12), transparent 70%);
+  pointer-events: none;
+}
+
+.ribbonStage {
+  position: relative;
+  perspective: 1200px;
+}
+
+.viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.viewportBack {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.viewportMain {
+  position: relative;
+  cursor: grab;
+}
+
+.viewportMain.dragging {
+  cursor: grabbing;
+}
+
+.tilt,
+.tiltBack {
+  transform: rotateX(11deg) rotateZ(-1.6deg);
+  transform-style: preserve-3d;
+  transform-origin: 50% 0%;
+}
+
+.tiltBack {
+  transform: rotateX(15deg) rotateZ(1.8deg) translate3d(0, 22px, 0) scale(0.94);
+}
+
+.track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.set {
+  display: flex;
+  gap: clamp(10px, 1.2vw, 18px);
+  padding-inline: clamp(5px, 0.6vw, 9px);
+}
+
+.frame {
+  position: relative;
+  flex: none;
+  width: clamp(200px, 22vw, 320px);
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.frame:hover,
+.frame:focus-visible {
+  transform: translate3d(0, -8px, 0) scale(1.035);
+  z-index: 2;
+}
+
+.frameInner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow:
+    0 22px 40px -18px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(236, 238, 246, 0.18),
+    0 18px 36px -22px rgba(124, 108, 255, 0.65);
+  transition:
+    box-shadow 240ms ease,
+    transform 240ms ease;
+}
+
+.frame:hover .frameInner,
+.frame:focus-visible .frameInner {
+  box-shadow:
+    0 34px 56px -20px rgba(0, 0, 0, 0.95),
+    0 0 0 2px var(--accent),
+    0 24px 46px -20px rgba(198, 255, 61, 0.55);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.frameSheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.22) 0%, transparent 36%, transparent 72%, rgba(198, 255, 61, 0.12) 100%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@keyframes orbDriftA {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-5vw, 4vw, 0) scale(1.12);
+  }
+}
+
+@keyframes orbDriftB {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(6vw, -3vw, 0) scale(0.95);
+  }
+}
+
+@keyframes beamSwing {
+  from {
+    transform: rotate(18deg) translate3d(-6vw, 0, 0);
+    opacity: 0.6;
+  }
+  to {
+    transform: rotate(26deg) translate3d(6vw, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes lightSweepA {
+  from {
+    transform: translate3d(-46%, 0, 0) skewX(-24deg);
+  }
+  to {
+    transform: translate3d(8%, 4vh, 0) skewX(-24deg);
+  }
+}
+
+@keyframes lightSweepB {
+  from {
+    transform: translate3d(10%, 0, 0) skewX(-24deg);
+  }
+  to {
+    transform: translate3d(-44%, -5vh, 0) skewX(-24deg);
+  }
+}
+
+@keyframes lightSweepC {
+  from {
+    transform: translate3d(-36%, 0, 0) skewX(-24deg);
+  }
+  to {
+    transform: translate3d(6%, -3vh, 0) skewX(-24deg);
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  12% {
+    opacity: 0.8;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(4vw, -78vh, 0) scale(1.1);
+  }
+}
+
+@keyframes cueBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+@keyframes recPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 106, 74, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgba(255, 106, 74, 0);
+  }
+}
+
+@keyframes shotIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(1.05) rotateY(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes shotZoom {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes reelFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 980px) {
+  .hero {
+    min-height: 0;
+    padding-top: clamp(92px, 14vh, 118px);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 5vw, 40px);
+    padding-bottom: 24px;
+  }
+
+  .side {
+    align-items: stretch;
+  }
+
+  .reelPanel {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .sideFoot {
+    max-width: 560px;
+    margin-inline: auto;
+    justify-content: space-between;
+  }
+
+  .sideFoot .pen {
+    width: 170px;
+  }
+
+  .sideFoot > :last-child {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: clamp(2.75rem, 13.5vw, 4rem);
+  }
+
+  .kinetic {
+    font-size: clamp(3.6rem, 17vw, 5rem);
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .frame {
+    width: clamp(168px, 54vw, 230px);
+  }
+
+  .reelTotal,
+  .sideFoot .pen {
+    width: 140px;
+  }
+
+  .sideFoot {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sideFoot > :last-child {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbA,
+  .orbB,
+  .beam,
+  .light,
+  .ember,
+  .cueIcon,
+  .recDot,
+  .shot,
+  .shot img,
+  .reelBarFill {
+    animation: none;
+  }
+
+  .reelPanel {
+    transform: none;
+  }
+
+  .frame,
+  .frameInner,
+  .reelBadge {
+    transition: none;
+  }
+}

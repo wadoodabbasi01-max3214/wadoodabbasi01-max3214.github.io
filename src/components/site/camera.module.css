@@ -1,0 +1,93 @@
+/* Camera rig: transforms driven by the camera engine's variables. No HUD, no overlays. */
+.world {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Subtle depth parallax: content drifts against the camera look direction. */
+.world :global([data-cam-parallax]) {
+  translate: calc(var(--cam-x, 0) * var(--par-x, -7px)) calc(var(--cam-y, 0) * var(--par-y, -5px));
+}
+
+/* Magnetic pull toward the cursor, computed inside the engine tick. */
+.world :global([data-cam-magnetic]) {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+}
+
+/* Focus groups: the whole grid shifts gently toward the camera subject. */
+.world :global([data-cam-group]) {
+  perspective: 1500px;
+}
+
+.world :global([data-cam-group][data-cam-locked="true"]) {
+  transform: translate3d(var(--cam-shift-x, 0px), var(--cam-shift-y, 0px), 0);
+}
+
+/* Subjects recede a little while another subject holds the camera's attention. */
+.world :global([data-cam-group] [data-cam-focus]) {
+  transform-origin: center;
+  transition:
+    scale 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.world :global([data-cam-locked="true"] [data-cam-focus]:not([data-cam-active])) {
+  scale: 0.962;
+  opacity: 0.62;
+}
+
+.world :global([data-cam-focus]) {
+  transform-style: preserve-3d;
+}
+
+/* The subject under the camera gets a physical push-in: scale, tilt and a soft shadow. */
+.world :global([data-cam-focus][data-cam-active="true"]) {
+  z-index: 5;
+  scale: calc(var(--cam-el-s, 1.03) + 0.028);
+  rotate: x var(--cam-rx, 0deg) y var(--cam-ry, 0deg);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 30px 72px -28px rgba(0, 0, 0, 0.92);
+  transition:
+    scale 0.16s ease-out,
+    rotate 0.16s ease-out,
+    box-shadow 0.28s ease-out,
+    opacity 0.25s ease-out;
+}
+
+@media (hover: none) {
+  .world :global([data-cam-locked="true"] [data-cam-focus]:not([data-cam-active])) {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world :global([data-cam-parallax]) {
+    translate: none;
+  }
+
+  .world :global([data-cam-magnetic]) {
+    translate: none;
+  }
+
+  .world :global([data-cam-group][data-cam-locked="true"]) {
+    transform: none;
+  }
+
+  .world :global([data-cam-group] [data-cam-focus]) {
+    transition: none;
+  }
+
+  .world :global([data-cam-locked="true"] [data-cam-focus]:not([data-cam-active])) {
+    scale: none;
+    opacity: 1;
+  }
+
+  .world :global([data-cam-focus][data-cam-active="true"]) {
+    scale: none;
+    rotate: none;
+    box-shadow: none;
+    transition: none;
+  }
+}

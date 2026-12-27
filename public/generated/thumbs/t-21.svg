@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" style="max-width:100%;height:auto;display:block" role="img" aria-label="Silent beast">
+  <defs>
+    <linearGradient id="g20" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04283f"/>
+      <stop offset="0.62" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#04283f"/>
+    </linearGradient>
+    <radialGradient id="r20" cx="0.2" cy="0.05" r="0.9">
+      <stop offset="0" stop-color="#bae6fd" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#f472b6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+    <pattern id="d20" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#bae6fd" opacity="0.18"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g20)"/>
+  <rect width="1280" height="720" fill="url(#d20)"/>
+  
+      <circle cx="930" cy="330" r="230" fill="#0ea5e9" opacity="0.55"/>
+      <circle cx="1080" cy="470" r="170" fill="#f472b6" opacity="0.9"/>
+      <circle cx="930" cy="330" r="230" fill="none" stroke="#bae6fd" stroke-width="6" opacity="0.5"/>
+      <rect x="760" y="80" width="24" height="120" rx="12" fill="#bae6fd" opacity="0.7"/>
+      <rect x="804" y="80" width="24" height="76" rx="12" fill="#f472b6" opacity="0.8"/>
+  <rect width="1280" height="720" fill="url(#r20)"/>
+  <rect x="72" y="58" width="172" height="54" rx="27" fill="rgba(8,10,20,0.62)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+  <text x="158" y="94" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="4" fill="#ffffff">TECH</text>
+  <rect x="72" y="534" width="130" height="14" rx="7" fill="#f472b6"/>
+  <text x="82" y="314" font-family="'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="206" letter-spacing="-4" fill="#ffffff" stroke="rgba(0,0,0,0.35)" stroke-width="10" paint-order="stroke" stroke-linejoin="round">SILENT</text>
+      <text x="82" y="508" font-family="'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="206" letter-spacing="-4" fill="#f472b6" stroke="rgba(0,0,0,0.35)" stroke-width="10" paint-order="stroke" stroke-linejoin="round">BEAST</text>
+</svg>

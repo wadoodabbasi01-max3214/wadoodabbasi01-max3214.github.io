@@ -1,0 +1,151 @@
+.atmo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #F3EDE1;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.94;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(20, 17, 13, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 17, 13, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: 50% 0;
+  -webkit-mask-image: radial-gradient(90% 70% at 50% 0%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(90% 70% at 50% 0%, #000 0%, transparent 78%);
+}
+
+.topGlow {
+  position: absolute;
+  left: 50%;
+  top: -340px;
+  width: min(1100px, 120vw);
+  height: 620px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(232, 67, 27, 0.17), transparent 72%);
+  animation: glowBreathe 12s ease-in-out infinite alternate;
+}
+
+@keyframes glowBreathe {
+  from {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(130% 90% at 50% 40%, transparent 50%, rgba(74, 52, 28, 0.22) 100%),
+    linear-gradient(180deg, rgba(74, 52, 28, 0.08) 0%, transparent 12%, transparent 88%, rgba(74, 52, 28, 0.14) 100%);
+}
+
+.beamA,
+.beamB {
+  position: absolute;
+  top: -30%;
+  height: 160%;
+  width: 34vw;
+  pointer-events: none;
+  opacity: 0.65;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(239, 180, 58, 0.09) 38%,
+    rgba(255, 255, 255, 0.4) 52%,
+    rgba(232, 67, 27, 0.05) 68%,
+    transparent 100%
+  );
+  will-change: transform;
+}
+
+.beamA {
+  left: 8vw;
+  transform: skewX(-16deg) translateX(-18vw);
+  animation: beamDriftA 18s ease-in-out infinite alternate;
+}
+
+.beamB {
+  right: 6vw;
+  opacity: 0.45;
+  transform: skewX(-16deg) translateX(14vw);
+  animation: beamDriftB 22s ease-in-out infinite alternate;
+}
+
+@keyframes beamDriftA {
+  from {
+    transform: skewX(-16deg) translateX(-18vw);
+  }
+  to {
+    transform: skewX(-12deg) translateX(22vw);
+  }
+}
+
+@keyframes beamDriftB {
+  from {
+    transform: skewX(-16deg) translateX(16vw);
+  }
+  to {
+    transform: skewX(-20deg) translateX(-14vw);
+  }
+}
+
+.sprocketLeft,
+.sprocketRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 14px,
+    rgba(20, 17, 13, 0.2) 14px 26px,
+    transparent 26px 40px
+  );
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  opacity: 0.5;
+}
+
+.sprocketLeft {
+  left: 8px;
+}
+
+.sprocketRight {
+  right: 8px;
+}
+
+@media (max-width: 720px) {
+  .sprocketLeft,
+  .sprocketRight,
+  .beamA,
+  .beamB {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topGlow,
+  .beamA,
+  .beamB {
+    animation: none;
+  }
+}

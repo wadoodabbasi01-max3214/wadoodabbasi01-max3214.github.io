@@ -1,0 +1,77 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 85% at 50% -15%, #0c1224 0%, #070a13 44%, #05060b 100%);
+  contain: strict;
+}
+
+.auraA,
+.auraB,
+.auraC {
+  position: absolute;
+  inset: -14%;
+  pointer-events: none;
+  transform: translate3d(
+    calc(var(--cam-x, 0) * var(--drift, 18px)),
+    calc(var(--cam-y, 0) * var(--drift, 14px)),
+    0
+  );
+}
+
+.auraA {
+  --drift: 22px;
+  background: radial-gradient(42% 36% at 16% 18%, rgba(124, 236, 255, 0.14), transparent 72%);
+}
+
+.auraB {
+  --drift: -16px;
+  background: radial-gradient(44% 38% at 86% 28%, rgba(156, 140, 255, 0.13), transparent 74%);
+}
+
+.auraC {
+  --drift: 12px;
+  background: radial-gradient(52% 42% at 52% 106%, rgba(255, 123, 226, 0.075), transparent 72%);
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(rgba(160, 198, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 198, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(80% 64% at 50% 34%, #000 0%, transparent 76%);
+  -webkit-mask-image: radial-gradient(80% 64% at 50% 34%, #000 0%, transparent 76%);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(3, 4, 9, 0.08) 0%, transparent 16%, transparent 82%, rgba(3, 4, 9, 0.6) 100%);
+}
+
+@media (max-width: 720px), (pointer: coarse) {
+  .grid {
+    opacity: 0.28;
+    background-size: 56px 56px;
+  }
+
+  .auraA,
+  .auraB,
+  .auraC {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auraA,
+  .auraB,
+  .auraC {
+    transform: none;
+  }
+}

@@ -1,0 +1,198 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border: 1px solid var(--border);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(29, 29, 31, 0.06), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.loadingShell {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 2.5rem) var(--gutter) 4rem;
+}
+
+.loadingNav {
+  height: 54px;
+  width: min(100%, 1180px);
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+  border-radius: var(--radius-pill);
+}
+
+.loadingGrid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.loadingEyebrow {
+  height: 30px;
+  width: 180px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.5rem;
+}
+
+.loadingTitle {
+  height: clamp(2.6rem, 6.5vw, 5.4rem);
+  width: 92%;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.loadingTitleShort {
+  height: clamp(2.6rem, 6.5vw, 5.4rem);
+  width: 68%;
+  margin-bottom: 1.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.loadingBody {
+  height: 20px;
+  width: 80%;
+  margin-bottom: 0.75rem;
+}
+
+.loadingBodyShort {
+  height: 20px;
+  width: 54%;
+  margin-bottom: 2rem;
+}
+
+.loadingActions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.loadingButton {
+  height: 54px;
+  width: 160px;
+  border-radius: var(--radius-pill);
+}
+
+.loadingCover {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+@media (min-width: 980px) {
+  .loadingGrid {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+}
+
+.statusCard {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem var(--gutter);
+  background:
+    radial-gradient(50% 50% at 72% 24%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%),
+    radial-gradient(40% 45% at 18% 84%, color-mix(in srgb, var(--accent-2, #5ac8fa) 9%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.statusInner {
+  width: min(100%, 560px);
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3.2rem) clamp(1.4rem, 4vw, 2.6rem);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.statusCode {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 13vw, 7rem);
+  font-weight: 680;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--accent-text);
+  margin-bottom: 1rem;
+}
+
+.statusTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 0.875rem;
+}
+
+.statusBody {
+  color: var(--muted);
+  font-size: var(--text-lg);
+  max-width: 42ch;
+  margin: 0 auto 2rem;
+}
+
+.statusActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.statusButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 20px -12px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--text);
+  font-weight: 600;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background 200ms;
+}
+
+.statusButton:hover {
+  transform: translateY(-2px);
+  background: var(--surface);
+}
+
+.statusButtonPrimary {
+  border-color: color-mix(in srgb, var(--accent) 70%, black);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent) 55%);
+  color: var(--accent-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 26px -14px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.statusButtonPrimary:hover {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, white), var(--accent) 60%);
+}

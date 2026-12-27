@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+:root {
+  /* Surface + ink */
+  --bg: #f5f5f7;
+  --bg-soft: #ececf0;
+  --surface: #ffffff;
+  --surface-2: #f2f2f5;
+  --text: #1d1d1f;
+  --heading: #000000;
+  --muted: #58585e;
+  --subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --hairline: rgba(10, 10, 14, 0.09);
+
+  /* One accent, three partners */
+  --accent: #0071e3;
+  --accent-strong: #005cba;
+  --accent-text: #0057b8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e9f2fe;
+  --accent-line: #a9cef7;
+  --accent-2: #2bb6f0;
+  --accent-3: #6257f5;
+  --accent-mint: #16a37f;
+  --accent-deep: #0058c4;
+  --accent-violet: #4b3fe4;
+
+  /* Deep cinema panel (intro, process, proof, closing) */
+  --ink: #050914;
+  --ink-2: #0a1330;
+  --ink-3: #14224a;
+  --ink-text: #f5f7ff;
+  --ink-muted: #a9b6d6;
+  --ink-line: rgba(160, 190, 255, 0.16);
+  --ink-accent: #6fc3ff;
+  --accent-cyan: #2bb6f0;
+
+  --ok: #1a7f37;
+  --warn: #9a6700;
+  --danger: #d70015;
+  --danger-ink: #ffffff;
+  --glow: 0.55;
+  --noise-opacity: 0;
+
+  /* Type: Bricolage Grotesque headlines + Inter Tight text */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --grad-accent: linear-gradient(118deg, #0071e3 0%, #1d8cff 58%, #6257f5 100%);
+  --grad-accent-bright: linear-gradient(118deg, #3aa8ff 0%, #2bb6f0 46%, #8f7bff 100%);
+  --grad-forge: linear-gradient(112deg, #2f8fff 0%, #6fc3ff 34%, #b9dcff 62%, #8f7bff 100%);
+  --grad-hero: radial-gradient(1200px 700px at 82% -12%, rgba(43, 182, 240, 0.24), transparent 62%),
+    radial-gradient(900px 620px at 4% 18%, rgba(98, 87, 245, 0.16), transparent 62%),
+    radial-gradient(700px 500px at 50% 108%, rgba(0, 113, 227, 0.12), transparent 64%),
+    linear-gradient(180deg, #ffffff 0%, #f3f8ff 42%, #f5f5f7 100%);
+  --grad-ink: radial-gradient(900px 560px at 84% -10%, rgba(43, 182, 240, 0.26), transparent 62%),
+    radial-gradient(760px 520px at 2% 104%, rgba(98, 87, 245, 0.24), transparent 62%),
+    linear-gradient(168deg, #0b1430 0%, #060b1c 52%, #03060f 100%);
+  --grad-ink-soft: radial-gradient(700px 460px at 90% 0%, rgba(43, 182, 240, 0.16), transparent 60%),
+    linear-gradient(172deg, #0a122b 0%, #060a18 70%, #050812 100%);
+  --grad-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.66));
+  --grad-glass-dark: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  --ring-accent: 0 0 0 1px rgba(0, 113, 227, 0.22), 0 18px 46px -18px rgba(0, 113, 227, 0.55);
+
+  --yt-red: #ff0033;
+  --yt-surface: #0f0f0f;
+  --yt-elevated: #1b1b1f;
+  --yt-line: rgba(255, 255, 255, 0.1);
+  --yt-muted: #aaaaaa;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 0.3vw + 0.99rem, 1.1875rem);
+  --text-xl: clamp(1.375rem, 0.9vw + 1.14rem, 1.875rem);
+  --text-2xl: clamp(2.5rem, 5vw + 0.7rem, 5.2rem);
+  --text-hero: clamp(3.1rem, 6.9vw + 0.6rem, 7rem);
+
+  /* Space scale (4 / 8) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Radii + shadows */
+  --radius: 22px;
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 32px;
+  --radius-xl: 44px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(10, 10, 14, 0.04), 0 10px 26px -12px rgba(10, 10, 14, 0.12);
+  --shadow-2: 0 2px 6px rgba(10, 10, 14, 0.05), 0 28px 64px -22px rgba(10, 10, 14, 0.24);
+  --shadow-3: 0 1px 1px rgba(0, 0, 0, 0.03), 0 4px 10px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 30px 80px -30px rgba(0, 113, 227, 0.45);
+  --shadow-float: 0 2px 4px rgba(8, 20, 52, 0.06), 0 16px 32px -12px rgba(8, 20, 52, 0.18),
+    0 48px 100px -32px rgba(0, 80, 200, 0.4);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.85);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --ease-lusion: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinema: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --container: 1240px;
+  --gutter: clamp(1.125rem, 4vw, 2.75rem);
+  --nav-h: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: auto;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+html:has([data-look="noir"]),
+html:has([data-look="noir"]) body {
+  background: #05060b;
+  color-scheme: dark;
+}
+
+html:has([data-look="liquid-glass"]),
+html:has([data-look="liquid-glass"]) body {
+  background: #f5f6fa;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  letter-spacing: -0.011em;
+  font-feature-settings: "cv11" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--heading);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--heading);
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+img.tfImageFallback,
+span.tfImageFallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0052bd 0%, #0071e3 46%, #5250e8 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forge site: scroll engine + fixed 3D stage (studio/admin keep the tokens above) */
+html:has(.forge),
+body.forgeBody {
+  background: #08080a;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.forgeScene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.forgeScene canvas {
+  display: block;
+}
+
+/* Public site: Prism Lens, tokens live in ink.module.css */
+html:has(.ink),
+body.risoBody {
+  background: #06070C;
+  color-scheme: dark;
+}
+
+body.risoBody {
+  color: #D5DBE8;
+}
+
+
+/* ---------- Liquid Glass: scroll-linked motion (whole page) ---------- */
+@keyframes tfRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tfFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tfDrift {
+  from {
+    transform: translate3d(0, 34px, 0);
+  }
+  to {
+    transform: translate3d(0, -34px, 0);
+  }
+}
+
+@keyframes tfSettle {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.08);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .tfRise {
+    animation: tfRise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 62%;
+  }
+
+  .tfFade {
+    animation: tfFade linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+
+  .tfDrift {
+    animation: tfDrift linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+
+  .tfSettle {
+    animation: tfSettle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfRise,
+  .tfFade,
+  .tfDrift,
+  .tfSettle {
+    animation: none;
+  }
+}
+
+[data-cam-section]:not([data-inview="true"]),
+[data-cam-section]:not([data-inview="true"]) * {
+  animation-play-state: paused !important;
+}

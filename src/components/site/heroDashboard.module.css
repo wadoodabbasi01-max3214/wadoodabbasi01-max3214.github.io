@@ -1,0 +1,449 @@
+/* Hero channel-pulse graph and the flying sample stat cards. */
+.wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(14px, 1.8vw, 20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(214, 255, 63, 0.09), transparent 58%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018) 55%, rgba(10, 11, 14, 0.4));
+  box-shadow:
+    0 40px 90px -44px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.headMain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(214, 255, 63, 0.9);
+  animation: heroPulse 2.1s ease-in-out infinite;
+}
+
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.value {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.replayBtn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.replayBtn:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: rgba(214, 255, 63, 0.08);
+  transform: rotate(-40deg);
+}
+
+.replayBtn:active {
+  transform: scale(0.92);
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chipRow {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 11, 14, 0.5);
+}
+
+.chip {
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background 0.18s ease;
+}
+
+.chip:hover {
+  color: var(--heading);
+}
+
+.chipOn,
+.chipOn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(214, 255, 63, 0.12);
+  border: 1px solid rgba(214, 255, 63, 0.32);
+  color: #dcff74;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot {
+  position: relative;
+  flex: 1;
+  min-height: 150px;
+  display: flex;
+  border-radius: 12px;
+  outline: none;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.plot:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  overflow: visible;
+  user-select: none;
+}
+
+.tip {
+  pointer-events: none;
+}
+
+.tip text {
+  font-family: var(--sans);
+}
+
+/* Flying stat cards */
+.field {
+  position: absolute;
+  inset: -30px -26px;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.fly {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.fly_ctr {
+  top: -16px;
+  left: -20px;
+}
+
+.fly_subs {
+  top: -46px;
+  right: -12px;
+}
+
+.fly_views {
+  bottom: -40px;
+  left: -32px;
+}
+
+.fly_watch {
+  bottom: -40px;
+  right: -14px;
+}
+
+.fly {
+  animation: flyIn 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--fdelay, 0s);
+}
+
+@keyframes flyIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--fx, -120px), var(--fy, -30px), 0) rotate(var(--fspin, -10deg)) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes flyFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.float {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(28, 31, 38, 0.92), rgba(16, 18, 23, 0.92));
+  box-shadow:
+    0 24px 44px -22px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  white-space: nowrap;
+  animation: heroFloat 7s ease-in-out infinite alternate;
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+.fly_subs .float {
+  animation-duration: 8.2s;
+  animation-delay: -2.1s;
+}
+
+.fly_views .float {
+  animation-duration: 7.6s;
+  animation-delay: -4.2s;
+}
+
+.fly_watch .float {
+  animation-duration: 8.8s;
+  animation-delay: -1.2s;
+}
+
+.fly:hover .float {
+  border-color: var(--accent-line);
+  box-shadow:
+    0 28px 54px -22px rgba(0, 0, 0, 0.98),
+    0 0 30px -10px rgba(214, 255, 63, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  animation-play-state: paused;
+}
+
+.flyIcon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(214, 255, 63, 0.13);
+  border: 1px solid rgba(214, 255, 63, 0.3);
+  color: var(--accent);
+}
+
+.flyText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.flyLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.flyValues {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.flyValues strong {
+  font-family: var(--display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--heading);
+  letter-spacing: -0.02em;
+}
+
+.flyValues em {
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.spark {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 22px;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+@keyframes heroFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-1.2deg);
+  }
+  100% {
+    transform: translate3d(0, -10px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes heroPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.78);
+  }
+}
+
+@media (max-width: 1080px) {
+  .wrap {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .field {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+    pointer-events: none;
+  }
+
+  .fly {
+    position: static;
+    animation: flyFade 0.5s ease both;
+    pointer-events: auto;
+  }
+
+  .float {
+    width: 100%;
+    height: 100%;
+    white-space: normal;
+    animation: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .spark {
+    display: none;
+  }
+
+  .float {
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .flyValues strong {
+    font-size: 1.02rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .liveDot {
+    animation: none;
+  }
+}

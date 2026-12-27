@@ -1,0 +1,167 @@
+/* Page atmosphere: cool night glows, a slow projector beam, a travelling light leak
+   and two film-strip sprocket rails running down the edges of the page. */
+.atmo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.paused * {
+  animation-play-state: paused;
+}
+
+.glowTop {
+  position: absolute;
+  left: 16%;
+  top: -34vmax;
+  width: 86vmax;
+  height: 86vmax;
+  margin-left: -43vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 255, 61, 0.09) 0%, rgba(124, 108, 255, 0.07) 40%, transparent 68%);
+}
+
+.beam {
+  position: absolute;
+  left: 58%;
+  top: 38%;
+  width: 150vmax;
+  height: 44vmax;
+  margin-left: -75vmax;
+  transform-origin: 50% 50%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(163, 190, 255, 0.04) 38%,
+    rgba(198, 255, 61, 0.075) 50%,
+    rgba(163, 190, 255, 0.04) 62%,
+    transparent 100%
+  );
+  animation: sweep 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.glowLow {
+  position: absolute;
+  left: -18vmax;
+  bottom: 4vmax;
+  width: 64vmax;
+  height: 64vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 108, 255, 0.14) 0%, rgba(124, 108, 255, 0.04) 42%, transparent 70%);
+}
+
+.drift {
+  position: absolute;
+  right: -14vmax;
+  top: 70vmax;
+  width: 56vmax;
+  height: 56vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 255, 61, 0.08) 0%, transparent 68%);
+  animation: drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.leak {
+  position: absolute;
+  left: -10vw;
+  top: 0;
+  width: 34vw;
+  height: 46vh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 106, 74, 0.16), rgba(255, 106, 74, 0.04) 55%, transparent 75%);
+  filter: blur(2px);
+  animation: leakMove 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.sprocketL,
+.sprocketR {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  opacity: 0.5;
+  background-image: linear-gradient(180deg, transparent 0 60%, rgba(236, 238, 246, 0.09) 60% 100%);
+  background-size: 100% 46px;
+  background-position: 0 0;
+  mask-image:
+    linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent),
+    repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 22px);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent),
+    repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 22px);
+  -webkit-mask-composite: source-in;
+}
+
+.sprocketL {
+  left: 4px;
+}
+
+.sprocketR {
+  right: 4px;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 0%, transparent 55%, rgba(3, 4, 9, 0.6) 100%),
+    linear-gradient(180deg, transparent 70%, rgba(3, 4, 9, 0.62) 100%);
+}
+
+@keyframes sweep {
+  0% {
+    transform: translate3d(-14vmax, 6vmax, 0) rotate(-26deg);
+  }
+  100% {
+    transform: translate3d(14vmax, -10vmax, 0) rotate(-14deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-10vmax, -16vmax, 0) scale(1.15);
+  }
+}
+
+@keyframes leakMove {
+  0% {
+    transform: translate3d(0, 4vh, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(60vw, 38vh, 0) scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(112vw, 64vh, 0) scale(0.9);
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 760px) {
+  .sprocketL,
+  .sprocketR {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    animation: none;
+    transform: translate3d(0, 0, 0) rotate(-20deg);
+  }
+
+  .drift,
+  .leak {
+    animation: none;
+  }
+}

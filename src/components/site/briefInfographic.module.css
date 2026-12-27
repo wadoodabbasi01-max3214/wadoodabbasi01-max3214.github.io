@@ -1,0 +1,201 @@
+/* What a brief needs: pictures, title and text, inspiration — clean night-shift infographic. */
+.infographic {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 1.2vw, 14px);
+  width: 100%;
+  height: 100%;
+  padding: 14px 14px 14px 38px;
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(94, 106, 210, 0.2), transparent 60%),
+    linear-gradient(160deg, #121317 0%, #0b0c0e 100%);
+  overflow: hidden;
+}
+
+.glowA {
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(62, 207, 142, 0.16), transparent 72%);
+  pointer-events: none;
+}
+
+.glowB {
+  position: absolute;
+  bottom: -50px;
+  left: 20px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(143, 155, 247, 0.2), transparent 72%);
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  left: 22px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #8f9bf7, #5e6ad2, #3ecf8e);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.node {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #f7f8f8;
+  color: #08090a;
+}
+
+.rowOne .node {
+  background: #f7f8f8;
+  color: #08090a;
+}
+
+.rowTwo .node {
+  background: #8f9bf7;
+  color: #08090a;
+}
+
+.rowThree .node {
+  background: #3ecf8e;
+  color: #04140c;
+}
+
+.label {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
+  color: var(--heading);
+  white-space: nowrap;
+}
+
+.shots {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.shot {
+  display: block;
+  width: 42px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.titleMock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.titleMock b {
+  font-family: var(--display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+}
+
+.titleMock i {
+  display: block;
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.titleMock i:first-of-type {
+  background: #8f9bf7;
+}
+
+.idea {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.idea i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.idea i:nth-child(2) {
+  background: #8f9bf7;
+}
+
+.idea i:nth-child(3) {
+  background: #3ecf8e;
+}
+
+.bulb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: #f3c98b;
+  border: 2px solid #08090a;
+}
+
+@media (max-width: 520px) {
+  .infographic {
+    padding: 10px 10px 10px 30px;
+    gap: 8px;
+  }
+  .rail {
+    left: 16px;
+    top: 12px;
+    bottom: 12px;
+  }
+  .row {
+    min-height: 34px;
+    padding: 4px 6px;
+  }
+  .label {
+    font-size: 0.76rem;
+  }
+  .shot {
+    width: 32px;
+    height: 21px;
+  }
+}
