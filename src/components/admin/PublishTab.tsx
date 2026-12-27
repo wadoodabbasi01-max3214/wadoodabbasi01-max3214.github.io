@@ -187,8 +187,11 @@ export default function PublishTab({
               <Cloud size={17} />
             </span>
             <div>
-              <h3 id="publish-hosting">Free hosting checklist</h3>
-              <p>Thumbforge is a standard Next.js app. Vercel&apos;s free Hobby plan is the shortest route to a free URL.</p>
+              <h3 id="publish-hosting">How your live site updates</h3>
+              <p>
+                Your public site is hosted free on GitHub Pages at wadoodabbasi01-max3214.github.io — no
+                card, no renewal, and room for thousands of thumbnails.
+              </p>
             </div>
           </div>
 
@@ -196,40 +199,22 @@ export default function PublishTab({
             <li>
               <span>1</span>
               <p>
-                <strong>Deploy the app.</strong> The project includes its deployment configuration, so a
-                host can build it with no extra setup.
+                <strong>Upload and arrange.</strong> Add your thumbnails in the Thumbnails tab and change
+                anything else you like.
               </p>
             </li>
             <li>
               <span>2</span>
               <p>
-                <strong>Lock the studio.</strong> Add <code>ADMIN_PASSWORD</code> (your passcode) and{" "}
-                <code>ADMIN_SECRET</code> (a long random string) in the host&apos;s environment settings.
+                <strong>Press Publish changes.</strong> The studio saves your work, rebuilds the site and
+                sends it to your public address by itself.
               </p>
             </li>
             <li>
               <span>3</span>
               <p>
-                {storage === "cloud" ? (
-                  <>
-                    <strong>Cloud storage is connected.</strong> Thumbnails and published edits are saved in
-                    Vercel Blob, so they survive restarts and redeploys.
-                  </>
-                ) : (
-                  <>
-                    <strong>Add durable storage for uploads.</strong> Create a free Vercel Blob store and
-                    connect it to the project. Its <code>BLOB_READ_WRITE_TOKEN</code> variable switches
-                    Thumbforge to cloud storage automatically; until then, uploads on a public serverless
-                    URL reset when the app restarts.
-                  </>
-                )}
-              </p>
-            </li>
-            <li>
-              <span>4</span>
-              <p>
-                <strong>Or keep it on disk.</strong> An always-on Node host keeps <code>data/</code> on
-                its disk, so thumbnails and edits survive restarts with no extra service.
+                <strong>Wait about a minute.</strong> Refresh your public address and the new version is
+                there. Nothing else to do.
               </p>
             </li>
           </ol>
